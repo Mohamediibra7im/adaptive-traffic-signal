@@ -1,0 +1,6 @@
+web
+tests
+results/logs
+**/__pycache__
+**/*.pyc
+.venv
