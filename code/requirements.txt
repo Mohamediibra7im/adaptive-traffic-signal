@@ -1,0 +1,16 @@
+# Python 3.11 or 3.12. CPU-only PyTorch is enough:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.3
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+scikit-learn>=1.4
+shap>=0.45
+eclipse-sumo>=1.20   # SUMO traffic simulator (pip wheel, no system install needed)
+sumo-rl==1.4.5       # SUMO <-> RL bridge (traffic signals, observations, rewards)
+traci>=1.20
+sumolib>=1.20
+gymnasium>=0.29
+fastapi>=0.110       # GUI backend
+uvicorn>=0.29
+markdown>=3.5        # only for building the PDF reports
