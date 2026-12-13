@@ -12,7 +12,7 @@
 The project has six parts of about the same size. Each part has **one owner** who wrote it and must defend it in the discussion, and every part touches at least one other part, so each member also has to understand the parts next to theirs. Every member also owns one page of the website (the GUI bonus).
 
 | # | Member | Owns | Website page |
-|---|---|---|---|---|
+|---|---|---|---|
 | 1 | Mahmoud Gamal Talaat | Traffic environment and MDP: SUMO network, the four demand scenarios, observation, action, reward, episode metrics | Overview |
 | 2 | Maram Mahmoud Taha | RL technique 1: Independent Double DQN (replay buffer, target network, epsilon-greedy), its training and tuning | (IDQN parts of Results) |
 | 3 | Mohamed Ibrahim Omar | RL technique 2: MAPPO (shared actor, centralised critic, GAE, clipped objective), its training and tuning | (MAPPO parts of Results) |

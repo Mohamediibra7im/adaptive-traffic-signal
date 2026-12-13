@@ -4,7 +4,7 @@
 <p class="sub">Final report: four cooperating traffic-light agents trained with Independent Double DQN and Multi-Agent PPO, evaluated against classic controllers, and explained with SHAP, decision-tree surrogates and counterfactuals</p>
 
 | # | Member | Part |
-|---|---|---|---|
+|---|---|---|
 | 1 | Mahmoud Gamal Talaat | Traffic environment and MDP |
 | 2 | Maram Mahmoud Taha | RL technique 1: Independent Double DQN |
 | 3 | Mohamed Ibrahim Omar | RL technique 2: MAPPO |

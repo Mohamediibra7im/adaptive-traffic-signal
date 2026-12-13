@@ -30,3 +30,7 @@ code/results/logs/
 *.sumocfg.tmp
 .vercel
 .env*
+
+# local copies that contain student IDs (not for the public repo)
+Submission copies with IDs/
+Phase 1 - Project Description/RL_Project_Phase1_Description.pdf

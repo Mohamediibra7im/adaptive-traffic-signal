@@ -4,7 +4,7 @@
 <p class="sub">Implementation report: a multi-agent reinforcement-learning system that controls four traffic lights, with two RL techniques, two evaluation methods and explainable decisions</p>
 
 | # | Member | Part |
-|---|---|---|---|
+|---|---|---|
 | 1 | Mahmoud Gamal Talaat | Traffic environment and MDP |
 | 2 | Maram Mahmoud Taha | RL technique 1: Independent Double DQN |
 | 3 | Mohamed Ibrahim Omar | RL technique 2: MAPPO |
