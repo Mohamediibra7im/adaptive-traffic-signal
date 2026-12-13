@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: zinc neutrals, one amber accent (the traffic "caution" colour).
+   Signal colours (red / amber / green) are semantic and only used for signal state. */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --border: #e4e4e7;
+  --text: #18181b;
+  --muted: #52525b;
+  --faint: #71717a;
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+  --accent-text: #92400e;
+  --road: #3f3f46;
+  --road-edge: #27272a;
+  --ground: #e7e5e4;
+  --sig-green: #16a34a;
+  --sig-amber: #f59e0b;
+  --sig-red: #dc2626;
+  --m-fixed: #a1a1aa;
+  --m-actuated: #0ea5e9;
+  --m-idqn: #6366f1;
+  --m-nocomm: #c026d3;
+  --m-mappo: #059669;
+}
+
+.dark {
+  --bg: #09090b;
+  --surface: #121214;
+  --surface-2: #1b1b1f;
+  --border: #2a2a30;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #8b8b94;
+  --accent: #f59e0b;
+  --accent-soft: #3a2a0a;
+  --accent-text: #fcd34d;
+  --road: #2e2e33;
+  --road-edge: #1c1c20;
+  --ground: #151518;
+  --m-fixed: #71717a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tailwind v4 resets buttons to cursor:default; every clickable control gets a pointer */
+button:not(:disabled), [role="button"], [role="tab"], a[href], select:not(:disabled), summary,
+input[type="range"]:not(:disabled), input[type="checkbox"]:not(:disabled), label:has(> input[type="range"]) {
+  cursor: pointer;
+}
+button:disabled, select:disabled, input:disabled {
+  cursor: not-allowed;
+}
+
+/* Scrollbars: thin zinc thumb on a transparent track, amber while dragging. Matches panels in both themes. */
+:root {
+  --scroll-thumb: color-mix(in oklab, var(--faint) 45%, transparent);
+  --scroll-thumb-hover: color-mix(in oklab, var(--faint) 80%, transparent);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+  min-height: 32px;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-thumb-hover); }
+::-webkit-scrollbar-thumb:active { background-color: var(--accent); }
+::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+/* Popovers get an even slimmer bar that sits inside the rounded corners */
+.scroll-slim::-webkit-scrollbar { width: 8px; }
+.scroll-slim::-webkit-scrollbar-thumb { border-width: 2px; }
+.scroll-slim::-webkit-scrollbar-track { margin: 6px 0; }
+
+/* Horizontal pill rows (segmented controls) scroll sideways on phones without showing a bar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Code viewer (shiki dual themes, line numbers, highlighted key parts) */
+.code-view pre { margin: 0; padding: 0.875rem 0; background: transparent !important; font-size: 13px; line-height: 1.7; counter-reset: line; }
+.code-view code { display: block; min-width: max-content; font-family: var(--font-geist-mono), ui-monospace, monospace; }
+.code-view .line { position: relative; display: inline-block; width: 100%; min-height: 1.7em; padding-right: 1.5rem; scroll-margin-top: 7rem; }
+.code-view .line::before {
+  counter-increment: line; content: counter(line);
+  position: sticky; left: 0; display: inline-block; width: 3.75rem; margin-right: 1rem; padding-right: 0.875rem;
+  text-align: right; color: var(--faint); opacity: 0.55; background: var(--surface); user-select: none;
+}
+.code-view .shiki span { color: var(--shiki-light); }
+.dark .code-view .shiki span { color: var(--shiki-dark); }
+.code-view .line.hl { background: color-mix(in oklab, var(--accent) 9%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.code-view .line.hl::before { color: var(--accent-text); opacity: 1; background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+.code-view .line.hl-start::after {
+  content: attr(data-note); position: absolute; left: 0.5rem; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 999px;
+  background: var(--accent); color: #18181b; font: 600 10px/1 var(--font-geist-sans), sans-serif; user-select: none;
+}
+.code-view .line:target { background: color-mix(in oklab, var(--accent) 22%, transparent); }
+.code-view .line:target::before { color: var(--accent-text); opacity: 1; }
+@media (max-width: 639px) {
+  .code-view pre { font-size: 12px; }
+  .code-view .line::before { width: 2.75rem; margin-right: 0.75rem; padding-right: 0.625rem; }
+  .code-view .line.hl-start::after { left: 0.25rem; }
+}
+
+/* Theme switch: the new theme is revealed by a circle animated from the toggle (see ThemeToggle) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+
+@keyframes pipeline-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* KaTeX formulas: follow the theme colour, scroll instead of overflowing on phones */
+.katex { font-size: 1.08em; color: inherit; }
+.formula .katex-display { margin: 0; text-align: left; }
+.formula .katex-display > .katex { text-align: left; }
+dd .katex { color: var(--text); }
+@media (max-width: 639px) { .formula .katex { font-size: 0.9em; } }
