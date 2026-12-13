@@ -6,10 +6,10 @@
 | # | Member | Part |
 |---|---|---|---|
 | 1 | Mahmoud Gamal Talaat | Traffic environment and MDP |
-| 2 | Yahia Khaled Zidan | RL technique 1: Independent Double DQN |
+| 2 | Maram Mahmoud Taha | RL technique 1: Independent Double DQN |
 | 3 | Mohamed Ibrahim Omar | RL technique 2: MAPPO |
 | 4 | Mariam Mohamed Ali El-Naqeeb | Agent coordination and baselines |
-| 5 | Maram Mahmoud Taha | Evaluation, experiments and backend |
+| 5 | Yahia Khaled Zidan | Evaluation, experiments and backend |
 | 6 | Dai Abdelhamid Gebril | Explainable AI |
 
 <div class="meta">Approved Phase 1 project: idea 14, Intelligent Adaptive Traffic Signal Control</div>
@@ -285,8 +285,8 @@ cd web && pnpm install && pnpm dev
 | Member | Contribution |
 |---|---|
 | Mahmoud Gamal Talaat | SUMO network, four demand scenarios, multi-agent environment, observation, reward, episode metrics; Overview page |
-| Yahia Khaled Zidan | IDQN: Q-networks, replay buffer, Double DQN target, exploration schedule, training and tuning |
+| Maram Mahmoud Taha | IDQN: Q-networks, replay buffer, Double DQN target, exploration schedule, training and tuning |
 | Mohamed Ibrahim Omar | MAPPO: shared actor, centralised critic, GAE, clipped objective, training of both variants |
 | Mariam Mohamed Ali El-Naqeeb | Neighbour communication, cooperative reward, ablation design, Fixed-time and Actuated baselines; Simulator page and site foundation |
-| Maram Mahmoud Taha | Evaluation protocol, KPIs, convergence analysis, plots and tables, command line, FastAPI backend, web export; Results page |
+| Yahia Khaled Zidan | Evaluation protocol, KPIs, convergence analysis, plots and tables, command line, FastAPI backend, web export; Results page |
 | Dai Abdelhamid Gebril | SHAP, decision-tree surrogate, counterfactuals, natural-language explanations, flip analysis; Explainability page |

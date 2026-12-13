@@ -2,7 +2,7 @@
 <div class="kicker">Study guide, Member 2</div>
 <h1>RL Technique 1: Independent Double DQN</h1>
 <p class="sub">Value-based, off-policy deep reinforcement learning for four traffic lights that learn side by side: theory, code walk-through, design choices and discussion questions.</p>
-<div class="meta">Yahia Khaled Zidan</div>
+<div class="meta">Maram Mahmoud Taha</div>
 </div>
 
 <div class="pagebreak"></div>

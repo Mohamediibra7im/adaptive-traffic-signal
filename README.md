@@ -62,8 +62,8 @@ Full instructions are in [`code/README.md`](code/README.md). Rebuild every PDF w
 | Member | Part |
 |---|---|
 | Mahmoud Gamal Talaat | Traffic environment and MDP |
-| Yahia Khaled Zidan | RL technique 1: Independent Double DQN |
+| Maram Mahmoud Taha | RL technique 1: Independent Double DQN |
 | Mohamed Ibrahim Omar | RL technique 2: MAPPO |
 | Mariam Mohamed Ali El-Naqeeb | Agent coordination and baselines |
-| Maram Mahmoud Taha | Evaluation, experiments and backend |
+| Yahia Khaled Zidan | Evaluation, experiments and backend |
 | Dai Abdelhamid Gebril | Explainable AI |

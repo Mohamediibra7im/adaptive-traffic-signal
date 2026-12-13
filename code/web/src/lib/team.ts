@@ -69,7 +69,7 @@ export const TEAM: Member[] = [
   },
   {
     slug: "idqn",
-    name: "Yahia Khaled Zidan",
+    name: "Maram Mahmoud Taha",
     role: "RL technique 1: Independent Double DQN",
     icon: "dqn",
     tags: ["Deep Q-learning", "Replay buffer", "Target network"],
@@ -206,7 +206,7 @@ export const TEAM: Member[] = [
   },
   {
     slug: "evaluation",
-    name: "Maram Mahmoud Taha",
+    name: "Yahia Khaled Zidan",
     role: "Evaluation, experiments, backend and results",
     icon: "eval",
     tags: ["Experimental protocol", "KPIs", "FastAPI"],

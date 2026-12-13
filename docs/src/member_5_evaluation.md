@@ -2,7 +2,7 @@
 <div class="kicker">Study guide, Member 5</div>
 <h1>Evaluation, Experiments and Integration</h1>
 <p class="sub">How we test whether the learning traffic lights are better: KPIs, cumulative reward, convergence and execution time; the experimental protocol; the command line, the FastAPI backend, the static export and the Results page.</p>
-<div class="meta">Maram Mahmoud Taha</div>
+<div class="meta">Yahia Khaled Zidan</div>
 </div>
 
 <div class="pagebreak"></div>

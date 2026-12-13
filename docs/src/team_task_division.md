@@ -14,10 +14,10 @@ The project has six parts of about the same size. Each part has **one owner** wh
 | # | Member | Owns | Website page |
 |---|---|---|---|---|
 | 1 | Mahmoud Gamal Talaat | Traffic environment and MDP: SUMO network, the four demand scenarios, observation, action, reward, episode metrics | Overview |
-| 2 | Yahia Khaled Zidan | RL technique 1: Independent Double DQN (replay buffer, target network, epsilon-greedy), its training and tuning | (IDQN parts of Results) |
+| 2 | Maram Mahmoud Taha | RL technique 1: Independent Double DQN (replay buffer, target network, epsilon-greedy), its training and tuning | (IDQN parts of Results) |
 | 3 | Mohamed Ibrahim Omar | RL technique 2: MAPPO (shared actor, centralised critic, GAE, clipped objective), its training and tuning | (MAPPO parts of Results) |
 | 4 | Mariam Mohamed Ali El-Naqeeb | Multi-agent coordination (neighbour communication, cooperative reward, the no-communication ablation) and the two baselines (Fixed-time, Actuated) | Simulator, live network canvas, site foundation |
-| 5 | Maram Mahmoud Taha | Evaluation protocol and KPIs, convergence analysis, plots and tables, command line, FastAPI backend, web export | Results |
+| 5 | Yahia Khaled Zidan | Evaluation protocol and KPIs, convergence analysis, plots and tables, command line, FastAPI backend, web export | Results |
 | 6 | Dai Abdelhamid Gebril | Explainable AI: SHAP, decision-tree surrogate, counterfactuals, natural-language explanations | Explainability |
 
 ### Why this split is balanced
