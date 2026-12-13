@@ -1,0 +1,52 @@
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+:root { --accent: #b45309; --ink: #18181b; --muted: #52525b; --line: #e4e4e7; --soft: #fafaf9; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Segoe UI", "Noto Sans", "Noto Sans Arabic", Arial, sans-serif; color: var(--ink);
+       font-size: 10.6pt; line-height: 1.55; }
+h1 { font-size: 22pt; letter-spacing: -0.02em; margin: 0 0 4pt; line-height: 1.15; }
+h2 { font-size: 15pt; margin: 22pt 0 6pt; padding-bottom: 4pt; border-bottom: 2px solid var(--accent);
+     page-break-after: avoid; letter-spacing: -0.01em; }
+h3 { font-size: 12pt; margin: 14pt 0 4pt; page-break-after: avoid; color: #27272a; }
+h4 { font-size: 10.8pt; margin: 10pt 0 2pt; page-break-after: avoid; color: var(--accent); }
+p { margin: 5pt 0; }
+a { color: var(--accent); text-decoration: none; }
+ul, ol { margin: 4pt 0 6pt; padding-left: 18pt; }
+li { margin: 2pt 0; }
+code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 9pt; background: #f4f4f5;
+       padding: 1px 4px; border-radius: 3px; }
+pre { background: var(--soft) !important; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+      border-radius: 6px; padding: 8pt 10pt; overflow: hidden; white-space: pre-wrap; word-break: break-word;
+      font-size: 8.4pt; line-height: 1.45; page-break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.4pt; }
+.codehilite { background: none !important; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.2pt; page-break-inside: avoid; }
+th { background: #27272a; color: #fff; text-align: left; padding: 5pt 7pt; font-weight: 600; }
+td { border-bottom: 1px solid var(--line); padding: 4.5pt 7pt; vertical-align: top; }
+tr:nth-child(even) td { background: var(--soft); }
+img { max-width: 100%; display: block; margin: 8pt auto; page-break-inside: avoid; }
+blockquote { margin: 8pt 0; padding: 6pt 12pt; background: #fffbeb; border-left: 3px solid #f59e0b; border-radius: 4px; }
+blockquote p { margin: 2pt 0; }
+hr { border: none; border-top: 1px solid var(--line); margin: 14pt 0; }
+.cover { min-height: 245mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+.cover .kicker { color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10pt; }
+.cover h1 { font-size: 30pt; margin: 8pt 0 10pt; }
+.cover .sub { font-size: 13pt; color: var(--muted); max-width: 150mm; }
+.cover table { margin-top: 18pt; }
+.cover .meta { margin-top: 20pt; color: var(--muted); font-size: 10pt; }
+.ar { direction: rtl; unicode-bidi: isolate; font-family: "Noto Sans Arabic", "Noto Naskh Arabic", "Segoe UI", Arial, sans-serif; }
+.box { border: 1px solid var(--line); border-radius: 8px; padding: 8pt 12pt; margin: 8pt 0; background: var(--soft);
+       page-break-inside: avoid; }
+.box.key { border-left: 4px solid var(--accent); }
+.box.warn { border-left: 4px solid #dc2626; background: #fef2f2; }
+.box.ok { border-left: 4px solid #16a34a; background: #f0fdf4; }
+.qa { border: 1px solid var(--line); border-radius: 8px; padding: 7pt 11pt; margin: 7pt 0; page-break-inside: avoid; }
+.qa .q { font-weight: 700; color: #27272a; }
+.qa .q::before { content: "Q. "; color: var(--accent); }
+.qa .a::before { content: "A. "; font-weight: 700; color: #16a34a; }
+.flow { display: flex; gap: 6pt; align-items: stretch; margin: 10pt 0; page-break-inside: avoid; }
+.flow > div { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 7pt 8pt; background: var(--soft); font-size: 8.8pt; }
+.flow > div b { display: block; color: var(--accent); margin-bottom: 2pt; font-size: 9.4pt; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+.pagebreak { page-break-after: always; }
+.small { font-size: 9pt; color: var(--muted); }
+img.half { max-width: 72%; }
