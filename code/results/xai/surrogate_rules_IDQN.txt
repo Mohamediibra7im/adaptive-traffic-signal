@@ -1,0 +1,49 @@
+Decision-tree surrogate of IDQN (depth 4)
+Fidelity on held-out decisions: 59.8%
+
+|--- can_switch <= 0.50
+|   |--- nbr_queue_W <= 0.00
+|   |   |--- nbr_queue_N <= 0.00
+|   |   |   |--- phase_NS_through <= 0.50
+|   |   |   |   |--- class: EW_left
+|   |   |   |--- phase_NS_through >  0.50
+|   |   |   |   |--- class: NS_left
+|   |   |--- nbr_queue_N >  0.00
+|   |   |   |--- phase_EW_left <= 0.50
+|   |   |   |   |--- class: EW_through
+|   |   |   |--- phase_EW_left >  0.50
+|   |   |   |   |--- class: EW_left
+|   |--- nbr_queue_W >  0.00
+|   |   |--- nbr_queue_N <= 0.00
+|   |   |   |--- queue_S <= 0.10
+|   |   |   |   |--- class: NS_through
+|   |   |   |--- queue_S >  0.10
+|   |   |   |   |--- class: NS_left
+|   |   |--- nbr_queue_N >  0.00
+|   |   |   |--- wait_E <= 0.01
+|   |   |   |   |--- class: EW_left
+|   |   |   |--- wait_E >  0.01
+|   |   |   |   |--- class: NS_left
+|--- can_switch >  0.50
+|   |--- phase_NS_through <= 0.50
+|   |   |--- queue_W <= 0.22
+|   |   |   |--- phase_NS_left <= 0.50
+|   |   |   |   |--- class: NS_through
+|   |   |   |--- phase_NS_left >  0.50
+|   |   |   |   |--- class: NS_through
+|   |   |--- queue_W >  0.22
+|   |   |   |--- elapsed_green <= 0.38
+|   |   |   |   |--- class: EW_through
+|   |   |   |--- elapsed_green >  0.38
+|   |   |   |   |--- class: EW_through
+|   |--- phase_NS_through >  0.50
+|   |   |--- wait_S <= 0.18
+|   |   |   |--- wait_W <= 0.27
+|   |   |   |   |--- class: EW_through
+|   |   |   |--- wait_W >  0.27
+|   |   |   |   |--- class: EW_left
+|   |   |--- wait_S >  0.18
+|   |   |   |--- elapsed_green <= 0.29
+|   |   |   |   |--- class: EW_through
+|   |   |   |--- elapsed_green >  0.29
+|   |   |   |   |--- class: NS_through

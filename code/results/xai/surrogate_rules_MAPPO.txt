@@ -1,0 +1,49 @@
+Decision-tree surrogate of MAPPO (depth 4)
+Fidelity on held-out decisions: 70.5%
+
+|--- phase_NS_through <= 0.50
+|   |--- phase_EW_left <= 0.50
+|   |   |--- elapsed_green <= 0.21
+|   |   |   |--- queue_W <= 0.03
+|   |   |   |   |--- class: NS_through
+|   |   |   |--- queue_W >  0.03
+|   |   |   |   |--- class: EW_through
+|   |   |--- elapsed_green >  0.21
+|   |   |   |--- phase_EW_through <= 0.50
+|   |   |   |   |--- class: EW_through
+|   |   |   |--- phase_EW_through >  0.50
+|   |   |   |   |--- class: NS_through
+|   |--- phase_EW_left >  0.50
+|   |   |--- queue_N <= 0.04
+|   |   |   |--- queue_W <= 0.03
+|   |   |   |   |--- class: NS_through
+|   |   |   |--- queue_W >  0.03
+|   |   |   |   |--- class: NS_through
+|   |   |--- queue_N >  0.04
+|   |   |   |--- wait_S <= 0.24
+|   |   |   |   |--- class: NS_through
+|   |   |   |--- wait_S >  0.24
+|   |   |   |   |--- class: NS_through
+|--- phase_NS_through >  0.50
+|   |--- wait_S <= 0.02
+|   |   |--- wait_N <= 0.03
+|   |   |   |--- wait_E <= 0.00
+|   |   |   |   |--- class: EW_through
+|   |   |   |--- wait_E >  0.00
+|   |   |   |   |--- class: EW_through
+|   |   |--- wait_N >  0.03
+|   |   |   |--- wait_N <= 0.10
+|   |   |   |   |--- class: EW_through
+|   |   |   |--- wait_N >  0.10
+|   |   |   |   |--- class: NS_left
+|   |--- wait_S >  0.02
+|   |   |--- queue_W <= 0.07
+|   |   |   |--- wait_N <= 0.00
+|   |   |   |   |--- class: NS_left
+|   |   |   |--- wait_N >  0.00
+|   |   |   |   |--- class: NS_left
+|   |   |--- queue_W >  0.07
+|   |   |   |--- queue_S <= 0.07
+|   |   |   |   |--- class: EW_through
+|   |   |   |--- queue_S >  0.07
+|   |   |   |   |--- class: NS_left

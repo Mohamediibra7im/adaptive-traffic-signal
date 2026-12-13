@@ -1,0 +1,532 @@
+{
+  "MAPPO": {
+    "top_features": {
+      "phase_NS_through": 0.1249,
+      "queue_S": 0.109,
+      "queue_W": 0.1007,
+      "queue_N": 0.0909,
+      "queue_E": 0.0803,
+      "can_switch": 0.0706
+    },
+    "surrogate_fidelity": 0.7051504629629629,
+    "fidelity_by_depth": {
+      "1": 0.48726851851851855,
+      "2": 0.6082175925925926,
+      "3": 0.6814236111111112,
+      "4": 0.7051504629629629,
+      "5": 0.7578125,
+      "6": 0.7792245370370371,
+      "8": 0.8081597222222222
+    },
+    "agreement_with_actuated": 0.30668402777777776,
+    "flip_analysis": {
+      "1": {
+        "decisions": 720,
+        "switch_requests": 318,
+        "quick_flips": 29
+      },
+      "2": {
+        "decisions": 720,
+        "switch_requests": 338,
+        "quick_flips": 37
+      },
+      "5": {
+        "decisions": 720,
+        "switch_requests": 338,
+        "quick_flips": 22
+      },
+      "6": {
+        "decisions": 720,
+        "switch_requests": 332,
+        "quick_flips": 50
+      }
+    },
+    "examples": [
+      {
+        "agent": "1",
+        "action": 3,
+        "action_name": "EW_left",
+        "keep": false,
+        "scores": [
+          0.0005133338272571564,
+          5.317300383467227e-05,
+          0.002246431540697813,
+          0.997187077999115
+        ],
+        "shap": {
+          "phase_NS_through": 0.13007408391399536,
+          "phase_NS_left": 0.04280672935186828,
+          "phase_EW_through": 0.18999032541279234,
+          "phase_EW_left": 0.029391677915479583,
+          "can_switch": 0.12254916397457571,
+          "elapsed_green": 0.0,
+          "queue_N": 0.0449785922855703,
+          "queue_S": 0.0,
+          "queue_E": 0.0,
+          "queue_W": 0.0,
+          "wait_N": 0.0,
+          "wait_S": 0.0,
+          "wait_E": 0.08536766711408438,
+          "wait_W": 0.2478527647881741,
+          "nbr_queue_N": -0.022946818263298484,
+          "nbr_queue_S": -0.019870299395516544,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.0
+        },
+        "text": "Intersection 1: SWITCH to EW_left, mainly because W avg wait \u2248 33 s; current phase is EW_through; current phase is not NS_through. Factors arguing against it: N neighbour queue \u2248 0 veh/lane; S neighbour queue \u2248 1 veh/lane.",
+        "counterfactual": {
+          "feature": "queue_N",
+          "from": 0.026417752727866173,
+          "to": 0.225,
+          "delta": 0.19858224727213383,
+          "new_action": "NS_through",
+          "text": "If N queue \u2248 0 veh/lane had instead been 4 veh/lane, the agent would have chosen NS_through instead of EW_left."
+        },
+        "t": 3300.0,
+        "scenario": "peak",
+        "actuated_action": "EW_left"
+      },
+      {
+        "agent": "1",
+        "action": 2,
+        "action_name": "EW_through",
+        "keep": false,
+        "scores": [
+          0.00015609542606398463,
+          0.07583905756473541,
+          0.923970103263855,
+          3.477523205219768e-05
+        ],
+        "shap": {
+          "phase_NS_through": 0.08347983289570417,
+          "phase_NS_left": 0.0,
+          "phase_EW_through": -0.018702544474429376,
+          "phase_EW_left": -0.03914765993278995,
+          "can_switch": 0.0,
+          "elapsed_green": 0.0,
+          "queue_N": 0.06133745457874932,
+          "queue_S": 0.10408726216218822,
+          "queue_E": 0.21585936750150148,
+          "queue_W": 0.0,
+          "wait_N": 0.08510668098204727,
+          "wait_S": 0.002254257196130469,
+          "wait_E": 0.0,
+          "wait_W": 0.0,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.019026846644566008,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": -0.012668730390265281
+        },
+        "text": "Intersection 1: SWITCH to EW_through, mainly because E queue \u2248 2 veh/lane; S queue \u2248 1 veh/lane; N avg wait \u2248 0 s. Factors arguing against it: current phase is not EW_left; current phase is not EW_through.",
+        "counterfactual": {
+          "feature": "queue_S",
+          "from": 0.028005974367260933,
+          "to": 0.125,
+          "delta": 0.09699402563273907,
+          "new_action": "NS_left",
+          "text": "If S queue \u2248 1 veh/lane had instead been 2 veh/lane, the agent would have chosen NS_left instead of EW_through."
+        },
+        "t": 3325.0,
+        "scenario": "peak",
+        "actuated_action": "NS_through"
+      },
+      {
+        "agent": "2",
+        "action": 2,
+        "action_name": "EW_through",
+        "keep": false,
+        "scores": [
+          1.7733482309267856e-05,
+          0.0032089180313050747,
+          0.9964393973350525,
+          0.00033389858435839415
+        ],
+        "shap": {
+          "phase_NS_through": 0.11470251700949544,
+          "phase_NS_left": 0.0,
+          "phase_EW_through": 0.017315547523513167,
+          "phase_EW_left": 0.0,
+          "can_switch": 0.0,
+          "elapsed_green": 0.0,
+          "queue_N": -0.16341139278914704,
+          "queue_S": 0.1565569480605598,
+          "queue_E": 0.2329410685068686,
+          "queue_W": 0.15679248263817033,
+          "wait_N": 0.04325094154634589,
+          "wait_S": 0.05770395203985379,
+          "wait_E": 0.022334256574682174,
+          "wait_W": 0.015318251225094115,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.0,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.0
+        },
+        "text": "Intersection 2: SWITCH to EW_through, mainly because E queue \u2248 3 veh/lane; W queue \u2248 3 veh/lane; S queue \u2248 0 veh/lane. Factors arguing against it: N queue \u2248 2 veh/lane.",
+        "counterfactual": {
+          "feature": "queue_S",
+          "from": 0.0,
+          "to": 0.17500000000000002,
+          "delta": 0.17500000000000002,
+          "new_action": "NS_left",
+          "text": "If S queue \u2248 0 veh/lane had instead been 3 veh/lane, the agent would have chosen NS_left instead of EW_through."
+        },
+        "t": 2955.0,
+        "scenario": "peak",
+        "actuated_action": "NS_through"
+      },
+      {
+        "agent": "1",
+        "action": 2,
+        "action_name": "EW_through",
+        "keep": true,
+        "scores": [
+          0.0004169115563854575,
+          0.0009587516542524099,
+          0.7312746644020081,
+          0.2673496603965759
+        ],
+        "shap": {
+          "phase_NS_through": -0.06646676627348166,
+          "phase_NS_left": 0.0,
+          "phase_EW_through": -0.05579966128952911,
+          "phase_EW_left": -0.03006970616293375,
+          "can_switch": 0.10283493897790823,
+          "elapsed_green": 0.0,
+          "queue_N": 0.07904933007184099,
+          "queue_S": 0.14935382625179902,
+          "queue_E": 0.0,
+          "queue_W": 0.0,
+          "wait_N": 0.0738237866146476,
+          "wait_S": 0.08034298174065854,
+          "wait_E": -0.05005761723000135,
+          "wait_W": 0.02492621560064697,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.0,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.0
+        },
+        "text": "Intersection 1: KEEP EW_through, mainly because S queue \u2248 0 veh/lane; minimum green NOT yet satisfied; S avg wait \u2248 0 s. Factors arguing against it: current phase is not NS_through; current phase is EW_through.",
+        "counterfactual": {
+          "feature": "wait_W",
+          "from": 0.0520833320915699,
+          "to": 0.15000000000000002,
+          "delta": 0.09791666790843012,
+          "new_action": "EW_left",
+          "text": "If W avg wait \u2248 6 s had instead been 18 s, the agent would have chosen EW_left instead of EW_through."
+        },
+        "t": 2825.0,
+        "scenario": "peak",
+        "actuated_action": "EW_through"
+      },
+      {
+        "agent": "2",
+        "action": 2,
+        "action_name": "EW_through",
+        "keep": true,
+        "scores": [
+          0.0005581851582974195,
+          0.011229051277041435,
+          0.7565506100654602,
+          0.23166219890117645
+        ],
+        "shap": {
+          "phase_NS_through": 0.0,
+          "phase_NS_left": 0.0,
+          "phase_EW_through": 0.0,
+          "phase_EW_left": 0.0,
+          "can_switch": 0.07137203017022828,
+          "elapsed_green": 0.0,
+          "queue_N": -0.14344124223670363,
+          "queue_S": 0.18807895520392284,
+          "queue_E": 0.10389618775236308,
+          "queue_W": 0.05472201210879789,
+          "wait_N": 0.05283262992127353,
+          "wait_S": 0.07581887677384501,
+          "wait_E": 0.0,
+          "wait_W": -0.046633444398977986,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.026445463711810967,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.030524316059283865
+        },
+        "text": "Intersection 2: KEEP EW_through, mainly because S queue \u2248 0 veh/lane; E queue \u2248 1 veh/lane; S avg wait \u2248 0 s. Factors arguing against it: N queue \u2248 2 veh/lane; W avg wait \u2248 25 s.",
+        "counterfactual": {
+          "feature": "wait_W",
+          "from": 0.21041665971279144,
+          "to": 0.325,
+          "delta": 0.11458334028720857,
+          "new_action": "EW_left",
+          "text": "If W avg wait \u2248 25 s had instead been 39 s, the agent would have chosen EW_left instead of EW_through."
+        },
+        "t": 2890.0,
+        "scenario": "peak",
+        "actuated_action": "EW_through"
+      }
+    ]
+  },
+  "IDQN": {
+    "top_features": {
+      "queue_W": 3.07,
+      "queue_N": 3.0351,
+      "queue_S": 2.6305,
+      "queue_E": 2.1646,
+      "wait_E": 0.6391,
+      "wait_S": 0.6309
+    },
+    "surrogate_fidelity": 0.5978009259259259,
+    "fidelity_by_depth": {
+      "1": 0.32060185185185186,
+      "2": 0.4754050925925926,
+      "3": 0.5787037037037037,
+      "4": 0.5978009259259259,
+      "5": 0.6313657407407407,
+      "6": 0.6655092592592593,
+      "8": 0.6906828703703703
+    },
+    "agreement_with_actuated": 0.28706597222222224,
+    "flip_analysis": {
+      "1": {
+        "decisions": 720,
+        "switch_requests": 496,
+        "quick_flips": 106
+      },
+      "2": {
+        "decisions": 720,
+        "switch_requests": 460,
+        "quick_flips": 112
+      },
+      "5": {
+        "decisions": 720,
+        "switch_requests": 361,
+        "quick_flips": 80
+      },
+      "6": {
+        "decisions": 720,
+        "switch_requests": 516,
+        "quick_flips": 120
+      }
+    },
+    "examples": [
+      {
+        "agent": "6",
+        "action": 2,
+        "action_name": "EW_through",
+        "keep": false,
+        "scores": [
+          -16.892589569091797,
+          -16.607051849365234,
+          -16.267297744750977,
+          -19.168180465698242
+        ],
+        "shap": {
+          "phase_NS_through": 0.5197906382564655,
+          "phase_NS_left": 0.0,
+          "phase_EW_through": -0.0981949530112457,
+          "phase_EW_left": 0.0,
+          "can_switch": -0.06333941151861477,
+          "elapsed_green": 0.0,
+          "queue_N": -2.08070666578735,
+          "queue_S": 4.309981119510049,
+          "queue_E": -0.5370810229660249,
+          "queue_W": 0.2206437960947478,
+          "wait_N": -0.22852320367628526,
+          "wait_S": -0.31482598149192165,
+          "wait_E": -0.37247314447577407,
+          "wait_W": 0.0,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.0,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.0
+        },
+        "text": "Intersection 6: SWITCH to EW_through, mainly because S queue \u2248 0 veh/lane; current phase is NS_through; W queue \u2248 2 veh/lane. Factors arguing against it: N queue \u2248 3 veh/lane; E queue \u2248 2 veh/lane.",
+        "counterfactual": {
+          "feature": "queue_E",
+          "from": 0.10567101091146469,
+          "to": 0.07500000000000001,
+          "delta": 0.03067101091146468,
+          "new_action": "NS_left",
+          "text": "If E queue \u2248 2 veh/lane had instead been 1 veh/lane, the agent would have chosen NS_left instead of EW_through."
+        },
+        "t": 840.0,
+        "scenario": "peak",
+        "actuated_action": "NS_left"
+      },
+      {
+        "agent": "1",
+        "action": 2,
+        "action_name": "EW_through",
+        "keep": false,
+        "scores": [
+          -9.114645957946777,
+          -9.345671653747559,
+          -9.098530769348145,
+          -9.293444633483887
+        ],
+        "shap": {
+          "phase_NS_through": 1.2718019687185829,
+          "phase_NS_left": 0.5809973152564925,
+          "phase_EW_through": 1.4874861197821214,
+          "phase_EW_left": -3.1635409292945473,
+          "can_switch": 0.0,
+          "elapsed_green": 0.0,
+          "queue_N": 3.456715169162789,
+          "queue_S": -0.7751908618910477,
+          "queue_E": 1.7777413599950123,
+          "queue_W": 4.226102670526942,
+          "wait_N": 0.0,
+          "wait_S": 1.178995227770127,
+          "wait_E": 0.0,
+          "wait_W": 0.5382916251702653,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.0,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.0
+        },
+        "text": "Intersection 1: SWITCH to EW_through, mainly because W queue \u2248 0 veh/lane; N queue \u2248 0 veh/lane; E queue \u2248 0 veh/lane. Factors arguing against it: current phase is EW_left; S queue \u2248 3 veh/lane.",
+        "counterfactual": {
+          "feature": "wait_S",
+          "from": 0.04027777910232544,
+          "to": 0.05,
+          "delta": 0.009722220897674563,
+          "new_action": "NS_through",
+          "text": "If S avg wait \u2248 5 s had instead been 6 s, the agent would have chosen NS_through instead of EW_through."
+        },
+        "t": 875.0,
+        "scenario": "peak",
+        "actuated_action": "EW_left"
+      },
+      {
+        "agent": "5",
+        "action": 0,
+        "action_name": "NS_through",
+        "keep": false,
+        "scores": [
+          -20.764305114746094,
+          -21.25189971923828,
+          -20.992958068847656,
+          -21.15243911743164
+        ],
+        "shap": {
+          "phase_NS_through": 0.0,
+          "phase_NS_left": 0.0,
+          "phase_EW_through": -0.9248543193213374,
+          "phase_EW_left": 0.0,
+          "can_switch": -0.21043717582939395,
+          "elapsed_green": 0.0,
+          "queue_N": 0.5983562382117464,
+          "queue_S": -5.304013210783042,
+          "queue_E": -0.2696385656695011,
+          "queue_W": 1.4633932671125658,
+          "wait_N": 0.5850147690250854,
+          "wait_S": -0.19178628140971785,
+          "wait_E": 0.6302785377151845,
+          "wait_W": -0.0861887632274092,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.0,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.0
+        },
+        "text": "Intersection 5: SWITCH to NS_through, mainly because W queue \u2248 0 veh/lane; E avg wait \u2248 12 s; N queue \u2248 1 veh/lane. Factors arguing against it: S queue \u2248 6 veh/lane; current phase is EW_through.",
+        "counterfactual": {
+          "feature": "queue_W",
+          "from": 0.026417752727866173,
+          "to": 0.15000000000000002,
+          "delta": 0.12358224727213385,
+          "new_action": "EW_through",
+          "text": "If W queue \u2248 0 veh/lane had instead been 3 veh/lane, the agent would have chosen EW_through instead of NS_through."
+        },
+        "t": 2175.0,
+        "scenario": "peak",
+        "actuated_action": "EW_through"
+      },
+      {
+        "agent": "2",
+        "action": 0,
+        "action_name": "NS_through",
+        "keep": true,
+        "scores": [
+          -21.806230545043945,
+          -22.63421058654785,
+          -21.99616050720215,
+          -22.227148056030273
+        ],
+        "shap": {
+          "phase_NS_through": 0.43182153914664007,
+          "phase_NS_left": 0.0,
+          "phase_EW_through": -0.5082751643496168,
+          "phase_EW_left": 0.3183861473143921,
+          "can_switch": 0.0,
+          "elapsed_green": 0.0,
+          "queue_N": -1.244190231489654,
+          "queue_S": 1.4672069563367964,
+          "queue_E": -8.548431133472592,
+          "queue_W": 2.9915151421403974,
+          "wait_N": 1.3298483497530196,
+          "wait_S": 0.0,
+          "wait_E": 0.3253397584353632,
+          "wait_W": 0.6444726548671007,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.0,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.0
+        },
+        "text": "Intersection 2: KEEP NS_through, mainly because W queue \u2248 1 veh/lane; S queue \u2248 0 veh/lane; N avg wait \u2248 13 s. Factors arguing against it: E queue \u2248 5 veh/lane; N queue \u2248 3 veh/lane.",
+        "counterfactual": {
+          "feature": "queue_E",
+          "from": 0.264177531003952,
+          "to": 0.325,
+          "delta": 0.060822468996047985,
+          "new_action": "EW_through",
+          "text": "If E queue \u2248 5 veh/lane had instead been 6 veh/lane, the agent would have chosen EW_through instead of NS_through."
+        },
+        "t": 2270.0,
+        "scenario": "peak",
+        "actuated_action": "NS_through"
+      },
+      {
+        "agent": "5",
+        "action": 2,
+        "action_name": "EW_through",
+        "keep": true,
+        "scores": [
+          -12.437209129333496,
+          -12.750489234924316,
+          -12.20150089263916,
+          -12.899761199951172
+        ],
+        "shap": {
+          "phase_NS_through": 0.0,
+          "phase_NS_left": 0.47051744635397164,
+          "phase_EW_through": -1.1266609808135408,
+          "phase_EW_left": 0.0,
+          "can_switch": 0.2872649365868538,
+          "elapsed_green": 0.0,
+          "queue_N": -1.2187350492326756,
+          "queue_S": 0.0,
+          "queue_E": 0.9328950802214154,
+          "queue_W": 1.926877593814006,
+          "wait_N": 0.884910275495717,
+          "wait_S": 1.1140098890355503,
+          "wait_E": 0.7239044990092455,
+          "wait_W": 0.7404404116768762,
+          "nbr_queue_N": 0.0,
+          "nbr_queue_S": 0.0,
+          "nbr_queue_E": 0.0,
+          "nbr_queue_W": 0.0
+        },
+        "text": "Intersection 5: KEEP EW_through, mainly because W queue \u2248 0 veh/lane; S avg wait \u2248 2 s; E queue \u2248 1 veh/lane. Factors arguing against it: N queue \u2248 3 veh/lane; current phase is EW_through.",
+        "counterfactual": {
+          "feature": "wait_W",
+          "from": 0.0,
+          "to": 0.1,
+          "delta": 0.1,
+          "new_action": "NS_through",
+          "text": "If W avg wait \u2248 0 s had instead been 12 s, the agent would have chosen NS_through instead of EW_through."
+        },
+        "t": 2810.0,
+        "scenario": "peak",
+        "actuated_action": "EW_through"
+      }
+    ]
+  }
+}
