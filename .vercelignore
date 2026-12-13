@@ -1,0 +1,15 @@
+# Upload only what the website build needs: the web app plus the source files its code viewer prerenders.
+/*
+!/code
+/code/*
+!/code/web
+!/code/traffic_rl
+!/code/main.py
+!/code/results
+/code/results/*
+!/code/results/xai
+/code/results/xai/*
+!/code/results/xai/xai_results.md
+/code/web/node_modules
+/code/web/.next
+**/__pycache__

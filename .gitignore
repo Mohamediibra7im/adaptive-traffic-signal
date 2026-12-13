@@ -28,3 +28,5 @@ Phase 3 - Final System/results/
 # Raw training logs and SUMO temp output
 code/results/logs/
 *.sumocfg.tmp
+.vercel
+.env*
