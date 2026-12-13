@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.vercel/
+
+# Local tooling and editors
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# Instructor material (not ours to redistribute)
+Course Material/
+
+# Generated copies made by docs/package_submission.sh for the Drive upload
+Phase 2 - Implementation/source_code/
+Phase 2 - Implementation/results/
+Phase 3 - Final System/source_code/
+Phase 3 - Final System/results/
+
+# Raw training logs and SUMO temp output
+code/results/logs/
+*.sumocfg.tmp
