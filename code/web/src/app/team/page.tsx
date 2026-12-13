@@ -90,7 +90,6 @@ export default function TeamPage() {
                       <p className="truncate font-semibold">
                         {m.name}
                       </p>
-                      <p className="font-mono text-xs text-faint">{m.id}</p>
                     </div>
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border text-muted transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-zinc-950">
                       <ArrowUpRight size={16} weight="bold" className="transition-transform duration-300 group-hover:rotate-45" />

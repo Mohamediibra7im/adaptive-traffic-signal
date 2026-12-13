@@ -5,7 +5,6 @@ export type IconKey = "env" | "dqn" | "mappo" | "mas" | "eval" | "xai";
 export interface Member {
   slug: string;
   name: string;
-  id: string;
   role: string;
   icon: IconKey;
   tags: string[];
@@ -24,7 +23,6 @@ export const TEAM: Member[] = [
   {
     slug: "environment",
     name: "Mahmoud Gamal Talaat",
-    id: "",
     role: "Traffic environment and MDP",
     icon: "env",
     tags: ["SUMO", "MDP design", "Demand scenarios"],
@@ -72,7 +70,6 @@ export const TEAM: Member[] = [
   {
     slug: "idqn",
     name: "Yahia Khaled Zidan",
-    id: "",
     role: "RL technique 1: Independent Double DQN",
     icon: "dqn",
     tags: ["Deep Q-learning", "Replay buffer", "Target network"],
@@ -118,7 +115,6 @@ export const TEAM: Member[] = [
   {
     slug: "mappo",
     name: "Mohamed Ibrahim Omar",
-    id: "",
     role: "RL technique 2: Multi-Agent PPO",
     icon: "mappo",
     tags: ["Policy gradient", "Centralised critic", "Parameter sharing"],
@@ -164,7 +160,6 @@ export const TEAM: Member[] = [
   {
     slug: "coordination",
     name: "Mariam Mohamed Ali El-Naqeeb",
-    id: "",
     role: "Multi-agent coordination, baselines and the simulator",
     icon: "mas",
     tags: ["Agent communication", "Baselines", "Live simulator"],
@@ -212,7 +207,6 @@ export const TEAM: Member[] = [
   {
     slug: "evaluation",
     name: "Maram Mahmoud Taha",
-    id: "",
     role: "Evaluation, experiments, backend and results",
     icon: "eval",
     tags: ["Experimental protocol", "KPIs", "FastAPI"],
@@ -262,7 +256,6 @@ export const TEAM: Member[] = [
   {
     slug: "xai",
     name: "Dai Abdelhamid Gebril",
-    id: "",
     role: "Explainable AI",
     icon: "xai",
     tags: ["SHAP", "Decision-tree surrogate", "Counterfactuals"],

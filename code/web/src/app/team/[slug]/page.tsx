@@ -90,7 +90,6 @@ async function MemberContent({ params }: { params: Promise<{ slug: string }> }) 
               <p className="text-lg font-semibold">
                 {m.name}
               </p>
-              <span className="font-mono text-sm text-faint">{m.id}</span>
             </div>
           </div>
           <p className="max-w-[65ch] leading-relaxed text-muted">{m.summary}</p>
