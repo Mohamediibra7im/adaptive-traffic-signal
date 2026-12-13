@@ -258,7 +258,7 @@ def api_simulate(r: SimRequest):
 
 **JSON formats** (typed in `web/src/lib/types.ts`). One `eval` row:
 
-```json
+```text
 {"scenario": "peak", "seed": 1000, "method": "MAPPO",
  "avg_waiting_time": <float>, "avg_travel_time": <float>, "avg_time_loss": <float>,
  "throughput": <int>, "avg_queue": <float>, "cumulative_reward": <float>,

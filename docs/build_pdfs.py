@@ -63,12 +63,38 @@ def math(text: str) -> str:
     return "".join(parts)
 
 
+def keep_small(body: str) -> str:
+    """Short tables and code blocks never split across pages; long ones may (the CSS keeps 3+ rows per side)."""
+    body = re.sub(r"<table>(.*?)</table>", lambda m: ('<table class="keep">' if m.group(1).count("<tr") <= 8 else "<table>")
+                  + m.group(1) + "</table>", body, flags=re.S)
+    body = re.sub(r'<div class="codehilite"(.*?)</div>', lambda m: ('<div class="codehilite keep"' if m.group(1).count("\n") <= 28
+                  else '<div class="codehilite"') + m.group(1) + "</div>", body, flags=re.S)
+    # Q&A cards and callout boxes: whole if short (about 12 lines of text), splittable if long
+    out, pos = [], 0
+    for m in re.finditer(r'<div class="(qa|box[^"]*)"', body):
+        if m.start() < pos:
+            continue
+        depth, i = 0, m.start()
+        for t in re.finditer(r"<div\b|</div>", body[m.start():]):
+            depth += 1 if t.group(0) == "<div" else -1
+            if depth == 0:
+                i = m.start() + t.end()
+                break
+        text = len(re.sub(r"<[^>]+>", "", body[m.start():i]))
+        cls = m.group(1) + (" keep" if text < 1100 else "")
+        out += [body[pos:m.start()], f'<div class="{cls}"', body[m.end():i]]
+        pos = i
+    return "".join(out) + body[pos:]
+
+
 def build(src: Path, out: Path):
     body = markdown.markdown(math(expand(src.read_text())), extensions=["tables", "fenced_code", "codehilite", "toc", "attr_list", "md_in_html"],
                              extension_configs={"codehilite": {"guess_lang": False, "noclasses": True, "pygments_style": "friendly"}})
     title = src.stem.replace("_", " ").title()
+    body = keep_small(body)
+    footer = "Intelligent Adaptive Traffic Signal Control  |  " + out.stem.replace("_", " ")
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>
-<base href="{ROOT.as_uri()}/"><link rel="stylesheet" href="{(KATEX / "dist/katex.min.css").as_uri()}"><style>{CSS}</style></head><body>{body}</body></html>"""
+<base href="{ROOT.as_uri()}/"><link rel="stylesheet" href="{(KATEX / "dist/katex.min.css").as_uri()}"><style>{CSS}@page {{ @bottom-left {{ content: "{footer}"; }} }}</style></head><body>{body}</body></html>"""
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
         f.write(html)
     out.parent.mkdir(parents=True, exist_ok=True)
