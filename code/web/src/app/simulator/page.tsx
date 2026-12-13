@@ -1,7 +1,7 @@
 "use client";
 
 import { ExplanationText } from "@/components/explanation-text";
-import { ArrowCounterClockwise, Lightning, Pause, Play, Sparkle, WarningCircle } from "@phosphor-icons/react";
+import { ArrowCounterClockwise, Lightning, Pause, Play, Sparkle, SpeakerHigh, SpeakerSlash, WarningCircle } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -10,6 +10,7 @@ import { useData } from "@/components/providers";
 import { ShapBars } from "@/components/shap-bars";
 import { Button, EmptyState, Field, Panel, PanelHeader, Segmented, Select, Skeleton, Stat } from "@/components/ui";
 import { runSimulation } from "@/lib/api";
+import { simSound } from "@/lib/sound";
 import { METHOD_BLURB, METHOD_COLORS, PHASE_LABEL, SCENARIO_BLURB, SCENARIO_LABEL, cx, fmt, mmss } from "@/lib/format";
 import type { Decision, Dir, SimResult } from "@/lib/types";
 
@@ -34,6 +35,23 @@ export default function SimulatorPage() {
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>("10");
   const [t, setT] = useState(0);
   const duration = runs[0]?.frames.at(-1)?.t ?? 0;
+  const [sound, setSound] = useState(false);
+  const soundRef = useRef(false);
+  const runsRef = useRef<SimResult[]>([]);
+  useEffect(() => {
+    runsRef.current = runs;
+    soundRef.current = sound;
+  }, [runs, sound]);
+  useEffect(() => {
+    if (sound && playing) simSound.start();
+    else simSound.stop();
+  }, [sound, playing]);
+  useEffect(() => () => simSound.stop(), []);
+  const toggleSound = () => {
+    const on = !sound;
+    if (on) simSound.start(); // inside the click, so the browser allows audio
+    setSound(on);
+  };
 
   const run = useCallback(async () => {
     setLoading(true);
@@ -72,6 +90,7 @@ export default function SimulatorPage() {
       if (now - lastUi > 120) {
         setT(timeRef.current);
         lastUi = now;
+        if (soundRef.current && runsRef.current[0]) simSound.update(frameAt(runsRef.current[0], timeRef.current), Number(speed));
       }
       if (timeRef.current >= duration) {
         setPlaying(false);
@@ -200,7 +219,19 @@ export default function SimulatorPage() {
                 <span className="whitespace-nowrap font-mono text-sm tabular-nums text-muted">
                   {mmss(t)} / {mmss(duration)}
                 </span>
-                <Segmented size="sm" value={speed} onChange={setSpeed} options={SPEEDS.map((s) => ({ value: s, label: `${s}x` }))} />
+                <div className="flex items-center gap-2">
+                  <Segmented size="sm" value={speed} onChange={setSpeed} options={SPEEDS.map((s) => ({ value: s, label: `${s}x` }))} />
+                  <Button
+                    variant={sound ? "outline" : "ghost"}
+                    icon
+                    aria-label={sound ? "Turn sound off" : "Turn sound on"}
+                    aria-pressed={sound}
+                    title={sound ? "Sound on" : "Sound off"}
+                    onClick={toggleSound}
+                  >
+                    {sound ? <SpeakerHigh size={16} weight="fill" /> : <SpeakerSlash size={16} weight="bold" />}
+                  </Button>
+                </div>
               </div>
             </div>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 px-1 text-xs text-muted">
